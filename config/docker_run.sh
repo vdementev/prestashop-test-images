@@ -100,6 +100,13 @@ if [ ! -f /var/www/html/config/settings.inc.php ] && \
         fi
     fi
 
+    # Disable admin URL tokens
+    if [ "${PS_DISABLE_TOKEN}" = "1" ]; then
+        echo "* Disabling admin security tokens..."
+        mysql --skip-ssl -h "$DB_SERVER" -P "${DB_PORT}" -u "$DB_USER" -p"$DB_PASSWD" "$DB_NAME" \
+            -e "UPDATE ${DB_PREFIX}configuration SET value = 0 WHERE name = 'PS_TOKEN_ENABLE';"
+    fi
+
     # Run post-install scripts if any
     if [ -d /tmp/post-install-scripts/ ]; then
         echo "* Running post-install script(s)..."
@@ -122,6 +129,16 @@ elif [ ! -f /var/www/html/config/settings.inc.php ] && \
 
 else
     echo "* PrestaShop already installed"
+
+    # Remove install folder if it still exists (security hardening)
+    if [ -d /var/www/html/${PS_FOLDER_INSTALL} ]; then
+        echo "* Removing leftover install folder..."
+        rm -rf /var/www/html/${PS_FOLDER_INSTALL}
+    fi
+    if [ "${PS_FOLDER_INSTALL}" != "install" ] && [ -d /var/www/html/install ]; then
+        echo "* Removing leftover install folder..."
+        rm -rf /var/www/html/install
+    fi
 fi
 
 # ── Enable demo mode ────────────────────────────────────────────────

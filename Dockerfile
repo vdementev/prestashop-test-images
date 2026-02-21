@@ -45,6 +45,7 @@ ENV PS_VERSION=${PS_VERSION} \
     PS_HOST_MODE=0 \
     PS_DEMO_MODE=0 \
     PS_ENABLE_SSL=0 \
+    PS_DISABLE_TOKEN=0 \
     PS_FOLDER_ADMIN=admin-dev \
     PS_FOLDER_INSTALL=install
 
