@@ -1,0 +1,26 @@
+# Version control
+.git
+.gitignore
+
+# IDE / editor
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# Claude Code
+.claude
+.playwright-cli
+
+# Docker / CI
+docker-compose*.yml
+.dockerignore
+
+# Documentation
+*.md
+LICENSE
+
+# OS files
+.DS_Store
+Thumbs.db
