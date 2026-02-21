@@ -63,8 +63,7 @@ RUN set -eux; \
     util-linux; \
     rm -rf /var/cache/apk/*; \
     rm -rf /root/.cache; \
-    rm -rf /tmp/*
-RUN set -eux; \
+    rm -rf /tmp/*; \
     # Nginx: forward logs to container stdout/stderr
     ln -sf /dev/stdout /var/log/nginx/access.log; \
     ln -sf /dev/stderr /var/log/nginx/error.log; \
